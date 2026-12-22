@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NextBite</title>
+  <meta name="description" content="Where will you bite next? A playful prototype for picking the next bite.">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="table-dots" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <button class="logo" id="home-btn" type="button" aria-label="NextBite home">
+        <img class="logo-mark" src="assets/logo-mark.svg" alt="">
+        <span class="logo-word">Next<em>Bite</em></span>
+      </button>
+      <div class="hud" id="hud" hidden>
+        <div class="hud-chip">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-chip hud-chip-streak">
+          <span>Streak</span>
+          <strong id="streak">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="screen screen-splash is-active" id="screen-splash" aria-labelledby="splash-title">
+      <div class="splash-card">
+        <img class="splash-mark" src="assets/logo-mark.svg" alt="">
+        <p class="eyebrow">A bite game</p>
+        <h1 id="splash-title">Where will you<br><em>bite next?</em></h1>
+        <p class="splash-copy">Five plates. One tap each. Pick the spot you would actually go for, then see how the table bit.</p>
+        <button class="btn btn-primary" id="start-btn" type="button">Sit down</button>
+        <p class="fine-print">Prototype crowd data. Built to try the look and feel.</p>
+      </div>
+      <div class="floaters" aria-hidden="true">
+        <span class="floater floater-a"></span>
+        <span class="floater floater-b"></span>
+        <span class="floater floater-c"></span>
+      </div>
+    </section>
+
+    <section class="screen screen-play" id="screen-play" hidden>
+      <div class="round-row">
+        <p class="eyebrow" id="plate-label">Plate 1 of 5</p>
+        <ol class="plate-track" id="plate-track" aria-label="Plates in this round"></ol>
+      </div>
+      <h1 class="food-name" id="food-name">Double stack</h1>
+      <p class="food-note" id="food-note">Sesame bun, two patties, and a lot of sauce.</p>
+
+      <div class="stage">
+        <div class="plate" id="plate">
+          <div class="photo-wrap" id="photo-wrap">
+            <img id="food-image" alt="">
+            <button class="bite-layer" id="bite-layer" type="button" aria-label="Tap where you would bite next"></button>
+            <div class="markers" id="markers" aria-hidden="true"></div>
+            <p class="photo-hint" id="photo-hint">Tap your next bite</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dock" id="dock">
+        <div class="dock-aim" id="dock-aim">
+          <p class="dock-copy" id="aim-copy">The plate is yours. Tap the spot you would bite.</p>
+          <button class="btn btn-ghost" id="pass-btn" type="button">Pass this plate</button>
+        </div>
+        <div class="dock-ready" id="dock-ready" hidden>
+          <p class="dock-copy">That spot is marked. Tap again to move it.</p>
+          <div class="dock-actions">
+            <button class="btn btn-primary" id="chomp-btn" type="button">Chomp it</button>
+            <button class="btn btn-ghost" id="pass-btn-ready" type="button">Pass</button>
+          </div>
+        </div>
+        <div class="dock-result" id="dock-result" hidden>
+          <div class="result-burst" id="result-burst">
+            <p class="eyebrow" id="result-kicker">Bold bite</p>
+            <h2 id="result-title">Your own corner</h2>
+            <p id="result-line">Most of the table went somewhere else.</p>
+            <p class="result-points" id="result-points">+160</p>
+          </div>
+          <button class="btn btn-primary" id="next-btn" type="button">Next plate</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-finale" id="screen-finale" hidden aria-labelledby="finale-title">
+      <div class="finale-card">
+        <img class="splash-mark" src="assets/logo-mark.svg" alt="">
+        <p class="eyebrow">Round over</p>
+        <h1 id="finale-title">Table cleared</h1>
+        <p class="finale-score"><span id="finale-score">0</span> points</p>
+        <p class="finale-copy" id="finale-copy">You finished the round.</p>
+        <button class="btn btn-primary" id="again-btn" type="button">Another round</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

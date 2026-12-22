@@ -1,5 +1,25 @@
 # NextBite
 
-This folder is the home for NextBite, a new web-based app.
+NextBite is a web prototype for a bite game: a plate lands centre stage, you tap where you would bite next, and the round moves on with a score and a streak.
 
-Planning notes, design decisions, and the application source will live here as the project takes shape.
+This first pass is about the interface: the logo, the colour, the photo, and the motion between plates. The crowd marks use sample data.
+
+## Open the prototype
+
+From this folder:
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:4173`.
+
+## Look
+
+- Wordmark: NextBite, with a bitten-cookie mark
+- Colours: deep table green, butter, cherry, pickle, and warm paper
+- Type: Fraunces for titles, Figtree for the rest of the interface
+
+## Photos
+
+Sample food photos are from Unsplash.
