@@ -1,3 +1,5 @@
+const ROUND_SIZE = 5;
+
 const PLATES = [
   {
     id: "burger",
@@ -39,9 +41,90 @@ const PLATES = [
     alt: "A croissant on a dark slate board",
     hotspot: { x: 0.4, y: 0.62 },
   },
+  {
+    id: "donut",
+    name: "Sprinkle stack",
+    note: "Chocolate glaze, white drizzle, and a pile of sprinkles.",
+    src: "assets/foods/donut.jpg",
+    alt: "Three chocolate-glazed donuts stacked on a white plate",
+    hotspot: { x: 0.48, y: 0.38 },
+  },
+  {
+    id: "sandwich",
+    name: "Griddled sandwich",
+    note: "Two toasted triangles, cheese stretching at the cut.",
+    src: "assets/foods/sandwich.jpg",
+    alt: "Two grilled sandwich triangles on a white plate with dipping sauces",
+    hotspot: { x: 0.4, y: 0.42 },
+  },
+  {
+    id: "watermelon",
+    name: "Cold slice",
+    note: "A thick wedge, seeds and all.",
+    src: "assets/foods/watermelon.jpg",
+    alt: "A slice of watermelon in front of a whole watermelon",
+    hotspot: { x: 0.52, y: 0.7 },
+  },
+  {
+    id: "brownie",
+    name: "Fudge stack",
+    note: "Three brownies and a pour of warm chocolate.",
+    src: "assets/foods/brownie.jpg",
+    alt: "A stack of brownies with chocolate sauce being poured over them",
+    hotspot: { x: 0.48, y: 0.36 },
+  },
+  {
+    id: "cake",
+    name: "Chocolate cake",
+    note: "Drip icing, piped swirls, and a heavy crumb.",
+    src: "assets/foods/cake.jpg",
+    alt: "A whole chocolate cake with ganache drips on a white stand",
+    hotspot: { x: 0.5, y: 0.52 },
+  },
+  {
+    id: "toast",
+    name: "French toast",
+    note: "Buttered, banana-sliced, and glossy with syrup.",
+    src: "assets/foods/toast.jpg",
+    alt: "A stack of French toast with bananas, blueberries, and syrup",
+    hotspot: { x: 0.46, y: 0.28 },
+  },
+  {
+    id: "sundae",
+    name: "Cookie sundae",
+    note: "Layers in a glass, with sauce running down the side.",
+    src: "assets/foods/sundae.jpg",
+    alt: "A layered ice cream sundae in a glass with chocolate sauce and a cookie",
+    hotspot: { x: 0.5, y: 0.3 },
+  },
+  {
+    id: "pie",
+    name: "Lattice pie",
+    note: "One slice already cut and waiting.",
+    src: "assets/foods/pie.jpg",
+    alt: "A lattice-top pie on a dark board with one slice pulled away",
+    hotspot: { x: 0.62, y: 0.64 },
+  },
+  {
+    id: "applepie",
+    name: "Apple slice",
+    note: "Flaky crust and a soft apple middle.",
+    src: "assets/foods/applepie.jpg",
+    alt: "A slice of apple pie on a white plate beside a fork",
+    hotspot: { x: 0.4, y: 0.64 },
+  },
+  {
+    id: "sushi",
+    name: "Salmon rolls",
+    note: "A board of rolls. Pick the piece you would take first.",
+    src: "assets/foods/sushi.jpg",
+    alt: "Salmon sushi rolls on a wooden board with chopsticks and soy sauce",
+    hotspot: { x: 0.38, y: 0.62 },
+  },
 ];
 
 const state = {
+  plates: [],
   index: 0,
   score: 0,
   streak: 0,
@@ -158,8 +241,25 @@ function renderHud() {
   els.streak.textContent = String(state.streak);
 }
 
+function shuffle(items) {
+  const copy = items.slice();
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function dealRound() {
+  state.plates = shuffle(PLATES).slice(0, ROUND_SIZE);
+}
+
+function currentPlate() {
+  return state.plates[state.index];
+}
+
 function renderTrack() {
-  els.plateTrack.innerHTML = PLATES.map((_, index) => {
+  els.plateTrack.innerHTML = state.plates.map((_, index) => {
     const classes = [];
     if (index < state.index) classes.push("is-done");
     if (index === state.index) classes.push("is-current");
@@ -208,15 +308,15 @@ function setDock(phase) {
 }
 
 function loadPlate({ animateIn } = { animateIn: true }) {
-  const plate = PLATES[state.index];
+  const plate = currentPlate();
   state.bite = null;
   clearMarkers();
   els.foodImage.src = plate.src;
   els.foodImage.alt = plate.alt;
   els.foodName.textContent = plate.name;
   els.foodNote.textContent = plate.note;
-  els.plateLabel.textContent = `Plate ${state.index + 1} of ${PLATES.length}`;
-  els.nextBtn.textContent = state.index === PLATES.length - 1 ? "See the round" : "Next plate";
+  els.plateLabel.textContent = `Plate ${state.index + 1} of ${state.plates.length}`;
+  els.nextBtn.textContent = state.index === state.plates.length - 1 ? "See the round" : "Next plate";
   renderTrack();
   setDock("aim");
   els.plate.classList.remove("is-leaving", "is-chomp");
@@ -228,6 +328,7 @@ function loadPlate({ animateIn } = { animateIn: true }) {
 }
 
 function startRound() {
+  dealRound();
   state.index = 0;
   state.score = 0;
   state.streak = 0;
@@ -261,9 +362,34 @@ function bumpScore(amount) {
   els.score.classList.add("score-pop");
 }
 
+const CHOICE_KEY = "nextbite-player-choices";
+
+function readChoices() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CHOICE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveChoice(plate, bite) {
+  const choices = readChoices();
+  choices.push({
+    id: plate.id,
+    name: plate.name,
+    x: Number(bite.x.toFixed(4)),
+    y: Number(bite.y.toFixed(4)),
+    at: new Date().toISOString(),
+  });
+  localStorage.setItem(CHOICE_KEY, JSON.stringify(choices));
+  window.nextbiteChoices = choices;
+}
+
 function confirmBite() {
   if (!state.bite || state.busy) return;
-  const plate = PLATES[state.index];
+  const plate = currentPlate();
+  saveChoice(plate, state.bite);
   const result = judgeBite(plate, state.bite);
   state.streak += 1;
   const gained = result.points + Math.max(0, state.streak - 1) * 10;
@@ -303,7 +429,7 @@ function goNext({ passed } = { passed: false }) {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const advance = () => {
-    if (state.index >= PLATES.length - 1) {
+    if (state.index >= state.plates.length - 1) {
       finishRound();
       state.busy = false;
       return;
@@ -336,5 +462,6 @@ document.getElementById("pass-btn").addEventListener("click", () => goNext({ pas
 document.getElementById("pass-btn-ready").addEventListener("click", () => goNext({ passed: true }));
 els.biteLayer.addEventListener("click", onBiteTap);
 
+window.nextbiteChoices = readChoices();
 showScreen("splash");
 renderHud();

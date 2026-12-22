@@ -22,4 +22,6 @@ Then open `http://127.0.0.1:4173`.
 
 ## Photos
 
-Sample food photos are from Unsplash.
+Sample food photos are from Unsplash. Each round deals five plates at random from a larger set, so another round can bring different food.
+
+Added for the bigger table: donut stack, grilled sandwich, watermelon, brownies, chocolate cake, French toast, ice cream sundae, lattice pie, apple pie slice, and salmon rolls. The first five plates are the original burger, pizza, cookie, waffles, and croissant.
