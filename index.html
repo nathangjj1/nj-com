@@ -15,6 +15,7 @@
 
 html, body {
     min-height: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -54,6 +55,33 @@ body {
     line-height: 0.95;
     letter-spacing: -0.02em;
     text-shadow: .03em .03em 0 hsla(230,40%,50%,1);
+}
+
+.name-line {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+}
+
+.name-line:after {
+    content: attr(data-shadow);
+    position: absolute;
+    top: .045em;
+    left: .045em;
+    z-index: -1;
+    text-shadow: none;
+    background-image: linear-gradient(
+        45deg,
+        transparent 45%,
+        hsla(48, 20%, 90%, 0.5) 45%,
+        hsla(48, 20%, 90%, 0.5) 55%,
+        transparent 0
+    );
+    background-size: .08em .08em;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shad-anim 28s linear infinite;
 }
 
 #emailButton {
@@ -270,12 +298,23 @@ body {
 @keyframes flap-right {
     50% { transform: rotate(62deg) scaleY(0.45); }
 }
+
+@keyframes shad-anim {
+    0% { background-position: 0 0; }
+    100% { background-position: 100% -100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .name-line:after {
+        animation: none;
+    }
+}
     </style>
 </head>
 <body>
     <div class="page">
     <header class="hero">
-        <h1>NathanJobson.com</h1>
+        <h1><span class="name-line" data-shadow="NathanJobson">NathanJobson</span></h1>
         <button id="emailButton" type="button">
             <span class="wing wing-left" aria-hidden="true"></span><span class="email-label">Email me</span><span class="wing wing-right" aria-hidden="true"></span>
         </button>
@@ -324,9 +363,9 @@ function clearFeathers() {
 function spillFeather() {
     var buttonBox = emailButton.getBoundingClientRect();
     var colors = ["#fff", "#ff7ad9", "#7af0ff", "#ffe14a", "#ffffff", "#d7c4ff"];
-    for (var i = 0; i < 8; i++) {
-        var feather = document.createElement("i");
-        var size = 9 + Math.random() * 16;
+    for (let i = 0; i < 8; i++) {
+        const feather = document.createElement("i");
+        const size = 9 + Math.random() * 16;
         feather.className = "feather";
         feather.style.left = (buttonBox.left + window.scrollX + buttonBox.width / 2 + (Math.random() - 0.5) * 36) + "px";
         feather.style.top = (buttonBox.top + window.scrollY + buttonBox.height / 2 + (Math.random() - 0.5) * 22) + "px";
@@ -343,7 +382,7 @@ function spillFeather() {
             delay: Math.random() * 0.15,
             ease: Power1.easeIn,
             onComplete: function () {
-                if (this.parentNode) this.parentNode.removeChild(this);
+                if (feather.parentNode) feather.parentNode.removeChild(feather);
             }
         });
     }
@@ -408,6 +447,7 @@ emailButton.addEventListener("click", function () {
     emailFlight.call(function () {
         closedNote.removeAttribute("aria-hidden");
     });
+    emailFlight.set(emailButton, { autoAlpha: 0, visibility: "hidden" });
 });
     </script>
 </body>
