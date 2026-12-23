@@ -7,6 +7,22 @@
     <meta name="description" content="Nathan Jobson — recent projects and contact.">
     <link href="https://fonts.googleapis.com/css?family=Righteous|Turret+Road:700&display=swap" rel="stylesheet">
     <style>
+@font-face {
+    font-family: "Fraunces";
+    src: url("nextbite/assets/fonts/fraunces.woff2") format("woff2");
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fraunces";
+    src: url("nextbite/assets/fonts/fraunces-italic.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -61,6 +77,7 @@ body {
     position: relative;
     display: inline-block;
     isolation: isolate;
+    white-space: nowrap;
 }
 
 .name-line:after {
@@ -81,6 +98,7 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    white-space: nowrap;
     animation: shad-anim 28s linear infinite;
 }
 
@@ -237,9 +255,17 @@ body {
 }
 
 .project-card h3 {
-    font-family: 'Righteous', serif;
-    font-weight: 400;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
     font-size: 1.7rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #1c241c;
+}
+
+.project-card h3 em {
+    font-style: italic;
+    color: #efb429;
 }
 
 .project-card p {
@@ -314,7 +340,7 @@ body {
 <body>
     <div class="page">
     <header class="hero">
-        <h1><span class="name-line" data-shadow="NathanJobson">NathanJobson</span></h1>
+        <h1><span class="name-line" data-shadow="Nathan Jobson">Nathan Jobson</span></h1>
         <button id="emailButton" type="button">
             <span class="wing wing-left" aria-hidden="true"></span><span class="email-label">Email me</span><span class="wing wing-right" aria-hidden="true"></span>
         </button>
@@ -331,7 +357,7 @@ body {
                     <div>
                         <div class="project-brand">
                             <img class="project-logo" src="nextbite/assets/logo-mark.svg" alt="">
-                            <h3>NextBite</h3>
+                            <h3>Next<em>Bite</em></h3>
                         </div>
                         <p>Tap where you would take the next bite, then see if you bite like everyone else.</p>
                         <a class="project-launch" href="nextbite/">Launch</a>
