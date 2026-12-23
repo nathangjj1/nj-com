@@ -41,6 +41,112 @@ body {
     background-attachment: fixed;
 }
 
+.login-dock {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+}
+
+.login-tab {
+    position: relative;
+    z-index: 2;
+    padding: 0.42rem 1.15rem 0.5rem;
+    border: 3px solid #161616;
+    border-top: 0;
+    border-radius: 0 0 16px 16px;
+    background: #fff;
+    box-shadow: 4px 4px 0 #4d5eb3;
+    color: #161616;
+    font-family: 'Turret Road', cursive;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+
+.login-tab:hover,
+.login-tab:focus-visible {
+    transform: translateY(2px);
+}
+
+.login-panel {
+    width: min(22.5rem, 92vw);
+    margin-top: -3px;
+    padding: 1.15rem 1.15rem 1.2rem;
+    border: 3px solid #161616;
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    background: #fff;
+    box-shadow: 5px 5px 0 #4d5eb3;
+    color: #161616;
+    transform: translateY(calc(-100% - 0.4rem));
+    transition: transform 0.38s ease;
+    pointer-events: none;
+}
+
+.login-dock.is-open .login-panel {
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.login-panel h2 {
+    font-family: 'Righteous', serif;
+    font-weight: 400;
+    font-size: 1.45rem;
+    margin-bottom: 0.85rem;
+    text-align: center;
+}
+
+.login-panel label {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}
+
+.login-panel input {
+    display: block;
+    width: 100%;
+    margin-top: 0.28rem;
+    padding: 0.48rem 0.65rem;
+    border: 3px solid #161616;
+    border-radius: 12px;
+    background: #fff;
+    color: #161616;
+    font-family: 'Turret Road', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.login-panel button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.5rem 1rem;
+    border: 3px solid #161616;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 4px 4px 0 #4d5eb3;
+    color: #161616;
+    font-family: 'Turret Road', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+
+#loginError {
+    margin: 0.75rem 0 0;
+    color: #b42318;
+    font-size: 0.98rem;
+    text-align: center;
+}
+
 .page {
     min-height: 100vh;
     min-height: 100dvh;
@@ -49,7 +155,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 2.1rem;
-    padding: 2.4rem 4vw 2.8rem;
+    padding: 3.4rem 4vw 2.8rem;
 }
 
 .hero {
@@ -334,10 +440,32 @@ body {
     .name-line:after {
         animation: none;
     }
+
+    .login-panel {
+        transition: none;
+    }
 }
     </style>
 </head>
 <body>
+    <div class="login-dock" id="loginDock">
+        <button class="login-tab" id="loginTab" type="button" aria-expanded="false" aria-controls="loginPanel">Client login</button>
+        <div class="login-panel" id="loginPanel" hidden>
+            <h2>Client login</h2>
+            <form id="loginForm" novalidate>
+                <label>
+                    Username
+                    <input type="text" name="username" autocomplete="username">
+                </label>
+                <label>
+                    Password
+                    <input type="password" name="password" autocomplete="current-password">
+                </label>
+                <button type="submit">Log in</button>
+                <p id="loginError" role="alert" hidden>Incorrect details.</p>
+            </form>
+        </div>
+    </div>
     <div class="page">
     <header class="hero">
         <h1><span class="name-line" data-shadow="Nathan Jobson">Nathan Jobson</span></h1>
@@ -474,6 +602,38 @@ emailButton.addEventListener("click", function () {
         closedNote.removeAttribute("aria-hidden");
     });
     emailFlight.set(emailButton, { autoAlpha: 0, visibility: "hidden" });
+});
+
+var loginDock = document.getElementById("loginDock");
+var loginTab = document.getElementById("loginTab");
+var loginPanel = document.getElementById("loginPanel");
+var loginForm = document.getElementById("loginForm");
+var loginError = document.getElementById("loginError");
+
+function setLoginOpen(isOpen) {
+    loginTab.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (isOpen) {
+        loginPanel.hidden = false;
+        window.requestAnimationFrame(function () {
+            loginDock.classList.add("is-open");
+            loginForm.querySelector("input").focus();
+        });
+    } else {
+        loginDock.classList.remove("is-open");
+        loginError.hidden = true;
+        window.setTimeout(function () {
+            if (!loginDock.classList.contains("is-open")) loginPanel.hidden = true;
+        }, 380);
+    }
+}
+
+loginTab.addEventListener("click", function () {
+    setLoginOpen(!loginDock.classList.contains("is-open"));
+});
+
+loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    loginError.hidden = false;
 });
     </script>
 </body>
