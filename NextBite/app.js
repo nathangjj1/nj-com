@@ -131,6 +131,7 @@ const state = {
   bite: null,
   phase: "aim",
   busy: false,
+  plateRequest: 0,
 };
 
 const els = {
@@ -250,8 +251,38 @@ function shuffle(items) {
   return copy;
 }
 
+function preloadPlate(plate) {
+  if (!plate) return;
+  const image = new Image();
+  image.src = plate.src;
+  if (image.decode) image.decode().catch(() => {});
+}
+
 function dealRound() {
   state.plates = shuffle(PLATES).slice(0, ROUND_SIZE);
+  state.plates.forEach(preloadPlate);
+}
+
+async function imageReady(src) {
+  const image = els.foodImage;
+  if (image.getAttribute("src") !== src) image.src = src;
+  if (image.decode) {
+    try {
+      await image.decode();
+    } catch {
+      // A failed decode still falls through to the load check below.
+    }
+  }
+  if (image.complete) return;
+  await new Promise((resolve) => {
+    const finish = () => {
+      image.removeEventListener("load", finish);
+      image.removeEventListener("error", finish);
+      resolve();
+    };
+    image.addEventListener("load", finish);
+    image.addEventListener("error", finish);
+  });
 }
 
 function currentPlate() {
@@ -307,11 +338,11 @@ function setDock(phase) {
   els.biteLayer.disabled = phase === "result";
 }
 
-function loadPlate({ animateIn } = { animateIn: true }) {
+async function loadPlate({ animateIn } = { animateIn: true }) {
+  const request = ++state.plateRequest;
   const plate = currentPlate();
   state.bite = null;
   clearMarkers();
-  els.foodImage.src = plate.src;
   els.foodImage.alt = plate.alt;
   els.foodName.textContent = plate.name;
   els.foodNote.textContent = plate.note;
@@ -319,7 +350,11 @@ function loadPlate({ animateIn } = { animateIn: true }) {
   els.nextBtn.textContent = state.index === state.plates.length - 1 ? "See the round" : "Next plate";
   renderTrack();
   setDock("aim");
-  els.plate.classList.remove("is-leaving", "is-chomp");
+  els.plate.classList.add("is-swapping");
+  await imageReady(plate.src);
+  if (request !== state.plateRequest) return;
+  preloadPlate(state.plates[state.index + 1]);
+  els.plate.classList.remove("is-leaving", "is-chomp", "is-swapping");
   if (animateIn) {
     els.plate.classList.remove("is-entering");
     void els.plate.offsetWidth;
@@ -332,10 +367,13 @@ function startRound() {
   state.index = 0;
   state.score = 0;
   state.streak = 0;
-  state.busy = false;
+  state.busy = true;
   renderHud();
+  els.plate.classList.add("is-swapping");
   showScreen("play");
-  loadPlate({ animateIn: true });
+  loadPlate({ animateIn: true }).finally(() => {
+    state.busy = false;
+  });
 }
 
 function biteFromEvent(event) {
@@ -428,31 +466,35 @@ function goNext({ passed } = { passed: false }) {
   renderHud();
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const advance = () => {
-    if (state.index >= state.plates.length - 1) {
-      finishRound();
+  const advance = async () => {
+    try {
+      if (state.index >= state.plates.length - 1) {
+        finishRound();
+        return;
+      }
+      state.index += 1;
+      await loadPlate({ animateIn: true });
+    } finally {
       state.busy = false;
-      return;
     }
-    state.index += 1;
-    loadPlate({ animateIn: true });
-    state.busy = false;
   };
 
+  state.busy = true;
   if (reduceMotion) {
     advance();
     return;
   }
 
-  state.busy = true;
-  els.plate.classList.remove("is-entering");
+  preloadPlate(state.plates[state.index + 1]);
+  els.plate.classList.remove("is-entering", "is-chomp");
   els.plate.classList.add("is-leaving");
-  window.setTimeout(advance, 280);
+  window.setTimeout(advance, 300);
 }
 
 document.getElementById("start-btn").addEventListener("click", startRound);
 document.getElementById("again-btn").addEventListener("click", startRound);
 document.getElementById("home-btn").addEventListener("click", () => {
+  state.plateRequest += 1;
   state.busy = false;
   showScreen("splash");
 });
