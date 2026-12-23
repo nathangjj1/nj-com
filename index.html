@@ -45,12 +45,11 @@ body {
 .login-dock {
     position: fixed;
     top: 0;
-    left: 50%;
+    right: 1.25rem;
     z-index: 20;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    transform: translateX(-50%);
+    align-items: flex-end;
 }
 
 .login-tab {
@@ -420,6 +419,88 @@ body {
     box-shadow: 5px 5px 0 #4d5eb3;
 }
 
+body.project-frame-open {
+    overflow: hidden;
+}
+
+.project-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    background: #161616;
+}
+
+.project-frame[hidden] {
+    display: none;
+}
+
+.project-frame-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 1rem 0.55rem;
+    background: linear-gradient(135deg, #EE7752, #E73C7E, #23A6D5, #23D5AB);
+    border-bottom: 3px solid #161616;
+}
+
+.project-frame-logo {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-family: 'Righteous', serif;
+    font-size: clamp(1.15rem, 3.4vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-shadow: .03em .03em 0 hsla(230,40%,50%,1);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.project-frame-status {
+    margin: 0;
+    color: #fff;
+    font-family: 'Turret Road', cursive;
+    font-weight: 700;
+    font-size: clamp(0.82rem, 2.2vw, 1.05rem);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.project-frame-close {
+    padding: 0.32em 0.95em;
+    border: 3px solid #161616;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 4px 4px 0 #4d5eb3;
+    color: #161616;
+    font-family: 'Turret Road', cursive;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+
+.project-frame-close:hover,
+.project-frame-close:focus-visible {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #4d5eb3;
+}
+
+.project-frame iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #07060a;
+}
+
 @media (max-width: 640px) {
     .project-card {
         grid-template-columns: 1fr;
@@ -427,6 +508,17 @@ body {
 
     .project-card .project-shot {
         height: 180px;
+    }
+
+    .project-frame-bar {
+        grid-template-columns: 1fr auto;
+        gap: 0.35rem 0.7rem;
+        padding: 0.5rem 0.75rem 0.6rem;
+    }
+
+    .project-frame-status {
+        grid-column: 1 / -1;
+        order: 3;
     }
 }
 
@@ -521,7 +613,7 @@ body {
                             <img class="project-logo" src="nextbite/assets/logo-mark.svg" alt="">
                             <h3>Next<em>Bite</em></h3>
                         </div>
-                        <p>Tap where you would take the next bite, then see if you bite like everyone else.</p>
+                        <p>Fun interactive web app where users choose their next bite and compare it to the crowd.</p>
                         <a class="project-launch" href="nextbite/">Launch</a>
                     </div>
                 </article>
@@ -531,16 +623,24 @@ body {
                     <img class="project-shot" src="DEX/images/booth.jpg?v=2" alt="DJs at the DEX booth under club lights">
                     <div>
                         <div class="project-brand">
-                            <img class="project-logo" src="DEX/logo-mark.svg" alt="">
                             <h3>DEX</h3>
                         </div>
-                        <p>A Manchester nightclub with weekly nights, club photos, and table booking.</p>
+                        <p>Full website build and back-end booking system for a thriving nightclub.</p>
                         <a class="project-launch" href="DEX/">Launch</a>
                     </div>
                 </article>
             </li>
         </ul>
     </section>
+    </div>
+
+    <div class="project-frame" id="projectFrame" hidden>
+        <div class="project-frame-bar">
+            <button class="project-frame-logo" id="projectFrameLogo" type="button">Nathan Jobson</button>
+            <p class="project-frame-status" id="projectFrameStatus">Viewing Project</p>
+            <button class="project-frame-close" id="projectFrameClose" type="button">Close</button>
+        </div>
+        <iframe id="projectFrameView" title="Project"></iframe>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
@@ -682,6 +782,81 @@ loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
     loginError.hidden = false;
 });
+
+var projectFrame = document.getElementById("projectFrame");
+var projectFrameView = document.getElementById("projectFrameView");
+var projectFrameClose = document.getElementById("projectFrameClose");
+var projectFrameLaunch = null;
+var projectFrameOpen = false;
+
+function browserSupportsIframes() {
+    try {
+        if (typeof HTMLIFrameElement === "undefined") return false;
+        var probe = document.createElement("iframe");
+        return probe instanceof HTMLIFrameElement && "contentWindow" in probe;
+    } catch (error) {
+        return false;
+    }
+}
+
+function closeProjectFrame(fromHistory) {
+    if (!projectFrameOpen) return;
+    projectFrameOpen = false;
+    projectFrame.hidden = true;
+    projectFrameView.src = "about:blank";
+    projectFrameView.title = "Project";
+    document.body.classList.remove("project-frame-open");
+    if (projectFrameLaunch) projectFrameLaunch.focus();
+    if (!fromHistory && history.state && history.state.projectFrame) history.back();
+}
+
+function openProjectFrame(link) {
+    projectFrameLaunch = link;
+    projectFrameOpen = true;
+    projectFrame.hidden = false;
+    var projectName = link.closest("article").querySelector("h3").textContent.trim();
+    projectFrameView.title = projectName;
+    document.getElementById("projectFrameStatus").textContent = "Viewing Project " + projectName;
+    projectFrameView.src = link.href;
+    document.body.classList.add("project-frame-open");
+    history.pushState({ projectFrame: true }, "", window.location.href);
+    projectFrameClose.focus();
+}
+
+if (browserSupportsIframes()) {
+    document.querySelectorAll(".project-launch").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            if (event.defaultPrevented) return;
+            if (event.button !== 0) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            openProjectFrame(link);
+        });
+    });
+
+    projectFrameView.addEventListener("error", function () {
+        if (!projectFrameOpen || !projectFrameLaunch) return;
+        var fallback = projectFrameLaunch.href;
+        closeProjectFrame(true);
+        window.location.href = fallback;
+    });
+
+    projectFrameClose.addEventListener("click", function () {
+        closeProjectFrame(false);
+    });
+
+    document.getElementById("projectFrameLogo").addEventListener("click", function () {
+        closeProjectFrame(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeProjectFrame(false);
+    });
+
+    window.addEventListener("popstate", function () {
+        closeProjectFrame(true);
+    });
+}
     </script>
 </body>
 </html>
