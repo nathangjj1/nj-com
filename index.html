@@ -336,6 +336,15 @@ body {
     background: rgba(255, 255, 255, 0.92);
     box-shadow: 6px 6px 0 #4d5eb3;
     color: #161616;
+    transform-origin: 50% 80%;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+    transform: translateY(-8px) rotate(-1.4deg);
+    box-shadow: 10px 12px 0 #4d5eb3;
+    animation: tile-bob 1.15s ease-in-out infinite;
 }
 
 .project-card .project-shot {
@@ -344,6 +353,12 @@ body {
     object-fit: cover;
     border-radius: 14px;
     display: block;
+    transition: transform 0.25s ease;
+}
+
+.project-card:hover .project-shot,
+.project-card:focus-within .project-shot {
+    transform: scale(1.045);
 }
 
 .project-brand {
@@ -436,6 +451,11 @@ body {
     100% { background-position: 100% -100%; }
 }
 
+@keyframes tile-bob {
+    0%, 100% { transform: translateY(-8px) rotate(-1.4deg); }
+    50% { transform: translateY(-13px) rotate(1.4deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .name-line:after {
         animation: none;
@@ -443,6 +463,17 @@ body {
 
     .login-panel {
         transition: none;
+    }
+
+    .project-card,
+    .project-card .project-shot {
+        transition: none;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+        animation: none;
+        transform: none;
     }
 }
     </style>
