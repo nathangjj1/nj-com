@@ -24,14 +24,23 @@ body {
     background-attachment: fixed;
 }
 
-.hero {
+.page {
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 3rem 4vw 4rem;
+    gap: 2.1rem;
+    padding: 2.4rem 4vw 2.8rem;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     text-align: center;
     position: relative;
 }
@@ -143,15 +152,16 @@ body {
 }
 
 .projects {
-    padding: 0 6vw 5rem;
+    width: 100%;
+    padding: 0;
 }
 
 .projects h2 {
     font-family: 'Righteous', serif;
     font-weight: 400;
-    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-size: clamp(1.45rem, 2.8vw, 2rem);
     text-align: center;
-    margin-bottom: 1.6rem;
+    margin-bottom: 1rem;
     text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
 }
 
@@ -174,10 +184,9 @@ body {
     background: rgba(255, 255, 255, 0.92);
     box-shadow: 6px 6px 0 #4d5eb3;
     color: #161616;
-    text-decoration: none;
 }
 
-.project-card img {
+.project-card .project-shot {
     width: 100%;
     height: 128px;
     object-fit: cover;
@@ -185,11 +194,24 @@ body {
     display: block;
 }
 
+.project-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.3rem;
+}
+
+.project-logo {
+    width: 2.15rem;
+    height: 2.15rem;
+    display: block;
+    flex: 0 0 auto;
+}
+
 .project-card h3 {
     font-family: 'Righteous', serif;
     font-weight: 400;
     font-size: 1.7rem;
-    margin-bottom: 0.3rem;
 }
 
 .project-card p {
@@ -198,16 +220,25 @@ body {
     margin-bottom: 0.55rem;
 }
 
-.project-card .project-url {
-    font-size: 0.95rem;
-    letter-spacing: 0.03em;
-    color: #4d5eb3;
+.project-launch {
+    display: inline-block;
+    padding: 0.38em 1.05em;
+    border: 3px solid #161616;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 4px 4px 0 #4d5eb3;
+    color: #161616;
+    font-family: 'Turret Road', cursive;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
 }
 
-.project-card:hover,
-.project-card:focus-visible {
+.project-launch:hover,
+.project-launch:focus-visible {
     transform: translate(-1px, -1px);
-    box-shadow: 8px 8px 0 #4d5eb3;
+    box-shadow: 5px 5px 0 #4d5eb3;
 }
 
 @media (max-width: 640px) {
@@ -215,8 +246,20 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .project-card img {
+    .project-card .project-shot {
         height: 180px;
+    }
+}
+
+@media (max-height: 760px) {
+    .page {
+        gap: 1.4rem;
+        padding-top: 1.5rem;
+        padding-bottom: 1.6rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 8.4vw, 6.2rem);
     }
 }
 
@@ -230,6 +273,7 @@ body {
     </style>
 </head>
 <body>
+    <div class="page">
     <header class="hero">
         <h1>NathanJobson.com</h1>
         <button id="emailButton" type="button">
@@ -243,17 +287,21 @@ body {
         <h2 id="projects-heading">Recent projects</h2>
         <ul class="project-list">
             <li>
-                <a class="project-card" href="https://nathanjobson.com/nextbite/">
-                    <img src="nextbite/assets/foods/burger.jpg" alt="A double burger from the NextBite game">
+                <article class="project-card">
+                    <img class="project-shot" src="nextbite/assets/foods/burger.jpg" alt="A double burger from the NextBite game">
                     <div>
-                        <h3>NextBite</h3>
+                        <div class="project-brand">
+                            <img class="project-logo" src="nextbite/assets/logo-mark.svg" alt="">
+                            <h3>NextBite</h3>
+                        </div>
                         <p>Tap where you would take the next bite, then see if you bite like everyone else.</p>
-                        <span class="project-url">nathanjobson.com/nextbite/</span>
+                        <a class="project-launch" href="nextbite/">Launch</a>
                     </div>
-                </a>
+                </article>
             </li>
         </ul>
     </section>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
     <script>
