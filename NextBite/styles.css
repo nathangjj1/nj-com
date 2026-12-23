@@ -405,6 +405,11 @@ h1 em {
   animation: chomp 280ms ease;
 }
 
+.plate.is-swapping {
+  animation: none;
+  opacity: 0;
+}
+
 .photo-wrap {
   position: relative;
   display: inline-block;
