@@ -339,18 +339,145 @@ body {
     animation: tile-bob 1.15s ease-in-out infinite;
 }
 
-.project-card .project-shot {
-    width: 100%;
-    height: 128px;
-    object-fit: cover;
-    border-radius: 14px;
+.project-shot-wrap {
+    position: relative;
     display: block;
+    overflow: hidden;
+    height: 128px;
+    border-radius: 14px;
     transition: transform 0.25s ease;
 }
 
-.project-card:hover .project-shot,
-.project-card:focus-within .project-shot {
+.project-card .project-shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+}
+
+.project-card:hover .project-shot-wrap,
+.project-card:focus-within .project-shot-wrap {
     transform: scale(1.045);
+}
+
+@property --bite-1 {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --bite-2 {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --bite-3 {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --bite-4 {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+.project-shot-nextbite .project-shot {
+    --bite-1: 0px;
+    --bite-2: 0px;
+    --bite-3: 0px;
+    --bite-4: 0px;
+    -webkit-mask-image:
+        radial-gradient(circle var(--bite-1) at 0% 38%, transparent 96%, #000 100%),
+        radial-gradient(circle var(--bite-2) at 100% 52%, transparent 96%, #000 100%),
+        radial-gradient(circle var(--bite-3) at 0% 72%, transparent 96%, #000 100%),
+        radial-gradient(circle var(--bite-4) at 100% 28%, transparent 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        radial-gradient(circle var(--bite-1) at 0% 38%, transparent 96%, #000 100%),
+        radial-gradient(circle var(--bite-2) at 100% 52%, transparent 96%, #000 100%),
+        radial-gradient(circle var(--bite-3) at 0% 72%, transparent 96%, #000 100%),
+        radial-gradient(circle var(--bite-4) at 100% 28%, transparent 96%, #000 100%);
+    mask-composite: intersect;
+}
+
+.project-card:hover .project-shot-nextbite .project-shot,
+.project-card:focus-within .project-shot-nextbite .project-shot {
+    animation: nextbite-bites 1.35s ease forwards;
+}
+
+.bite-crumb,
+.dex-strobe,
+.dex-strobe-flash {
+    position: absolute;
+    pointer-events: none;
+}
+
+.bite-crumb {
+    width: 7px;
+    height: 5px;
+    border-radius: 60% 40% 55% 45%;
+    background: #d7a15a;
+    opacity: 0;
+}
+
+.bite-crumb-1 { left: 8%; top: 38%; }
+.bite-crumb-2 { left: 90%; top: 52%; background: #f0d7a2; }
+.bite-crumb-3 { left: 8%; top: 72%; background: #8fbf4a; }
+.bite-crumb-4 { left: 90%; top: 28%; background: #c9843a; }
+
+.project-card:hover .bite-crumb,
+.project-card:focus-within .bite-crumb {
+    animation: bite-crumb-fly-left 0.55s ease-out forwards;
+}
+
+.project-card:hover .bite-crumb-2,
+.project-card:focus-within .bite-crumb-2,
+.project-card:hover .bite-crumb-4,
+.project-card:focus-within .bite-crumb-4 {
+    animation-name: bite-crumb-fly-right;
+}
+
+.project-card:hover .bite-crumb-1,
+.project-card:focus-within .bite-crumb-1 { animation-delay: 0.1s; }
+.project-card:hover .bite-crumb-2,
+.project-card:focus-within .bite-crumb-2 { animation-delay: 0.4s; }
+.project-card:hover .bite-crumb-3,
+.project-card:focus-within .bite-crumb-3 { animation-delay: 0.7s; }
+.project-card:hover .bite-crumb-4,
+.project-card:focus-within .bite-crumb-4 { animation-delay: 1s; }
+
+.dex-strobe,
+.dex-strobe-flash {
+    inset: 0;
+    opacity: 0;
+}
+
+.dex-strobe {
+    background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.9), transparent 26%),
+        radial-gradient(circle at 78% 18%, rgba(255, 61, 127, 0.78), transparent 30%),
+        radial-gradient(circle at 62% 72%, rgba(228, 194, 122, 0.72), transparent 28%),
+        radial-gradient(circle at 30% 78%, rgba(80, 220, 255, 0.55), transparent 26%);
+    mix-blend-mode: screen;
+}
+
+.dex-strobe-flash {
+    background: rgba(255, 255, 255, 0.72);
+    mix-blend-mode: screen;
+}
+
+.project-card-dex:hover .dex-strobe,
+.project-card-dex:focus-within .dex-strobe {
+    animation: dex-strobe 0.72s steps(1, end) infinite;
+}
+
+.project-card-dex:hover .dex-strobe-flash,
+.project-card-dex:focus-within .dex-strobe-flash {
+    animation: dex-strobe-flash 0.72s steps(1, end) infinite;
 }
 
 .project-brand {
@@ -506,7 +633,7 @@ body.project-frame-open {
         grid-template-columns: 1fr;
     }
 
-    .project-card .project-shot {
+    .project-shot-wrap {
         height: 180px;
     }
 
@@ -552,6 +679,67 @@ body.project-frame-open {
     50% { transform: translateY(-13px) rotate(1.4deg); }
 }
 
+@keyframes nextbite-bites {
+    0% {
+        --bite-1: 0px;
+        --bite-2: 0px;
+        --bite-3: 0px;
+        --bite-4: 0px;
+    }
+    18% {
+        --bite-1: 34px;
+        --bite-2: 0px;
+        --bite-3: 0px;
+        --bite-4: 0px;
+    }
+    40% {
+        --bite-1: 34px;
+        --bite-2: 32px;
+        --bite-3: 0px;
+        --bite-4: 0px;
+    }
+    64% {
+        --bite-1: 34px;
+        --bite-2: 32px;
+        --bite-3: 26px;
+        --bite-4: 0px;
+    }
+    100% {
+        --bite-1: 34px;
+        --bite-2: 32px;
+        --bite-3: 26px;
+        --bite-4: 26px;
+    }
+}
+
+@keyframes bite-crumb-fly-left {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-16px, -14px) scale(1); }
+}
+
+@keyframes bite-crumb-fly-right {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(16px, -14px) scale(1); }
+}
+
+@keyframes dex-strobe {
+    0%, 100% { opacity: 0; filter: hue-rotate(0deg); }
+    12% { opacity: 0.95; filter: hue-rotate(0deg); }
+    24% { opacity: 0.08; filter: hue-rotate(35deg); }
+    38% { opacity: 0.88; filter: hue-rotate(-25deg); }
+    50% { opacity: 0; filter: hue-rotate(55deg); }
+    64% { opacity: 1; filter: hue-rotate(10deg); }
+    76% { opacity: 0.12; filter: hue-rotate(-40deg); }
+    88% { opacity: 0.8; filter: hue-rotate(20deg); }
+}
+
+@keyframes dex-strobe-flash {
+    0%, 18%, 42%, 70%, 100% { opacity: 0; }
+    10%, 34%, 58%, 84% { opacity: 0.55; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .name-line:after {
         animation: none;
@@ -562,7 +750,7 @@ body.project-frame-open {
     }
 
     .project-card,
-    .project-card .project-shot {
+    .project-shot-wrap {
         transition: none;
     }
 
@@ -570,6 +758,25 @@ body.project-frame-open {
     .project-card:focus-within {
         animation: none;
         transform: none;
+    }
+
+    .project-card:hover .project-shot-nextbite .project-shot,
+    .project-card:focus-within .project-shot-nextbite .project-shot,
+    .project-card:hover .bite-crumb,
+    .project-card:focus-within .bite-crumb,
+    .project-card-dex:hover .dex-strobe,
+    .project-card-dex:focus-within .dex-strobe,
+    .project-card-dex:hover .dex-strobe-flash,
+    .project-card-dex:focus-within .dex-strobe-flash {
+        animation: none;
+    }
+
+    .project-card:hover .project-shot-nextbite .project-shot,
+    .project-card:focus-within .project-shot-nextbite .project-shot {
+        --bite-1: 34px;
+        --bite-2: 32px;
+        --bite-3: 26px;
+        --bite-4: 26px;
     }
 }
     </style>
@@ -607,7 +814,13 @@ body.project-frame-open {
         <ul class="project-list">
             <li>
                 <article class="project-card">
-                    <img class="project-shot" src="nextbite/assets/foods/burger.jpg" alt="A double burger from the NextBite game">
+                    <div class="project-shot-wrap project-shot-nextbite">
+                        <img class="project-shot" src="nextbite/assets/foods/burger.jpg" alt="A double burger from the NextBite game">
+                        <span class="bite-crumb bite-crumb-1" aria-hidden="true"></span>
+                        <span class="bite-crumb bite-crumb-2" aria-hidden="true"></span>
+                        <span class="bite-crumb bite-crumb-3" aria-hidden="true"></span>
+                        <span class="bite-crumb bite-crumb-4" aria-hidden="true"></span>
+                    </div>
                     <div>
                         <div class="project-brand">
                             <img class="project-logo" src="nextbite/assets/logo-mark.svg" alt="">
@@ -620,12 +833,16 @@ body.project-frame-open {
             </li>
             <li>
                 <article class="project-card project-card-dex">
-                    <img class="project-shot" src="DEX/images/booth.jpg?v=2" alt="DJs at the DEX booth under club lights">
+                    <div class="project-shot-wrap project-shot-dex">
+                        <img class="project-shot" src="DEX/images/booth.jpg?v=2" alt="DJs at the DEX booth under club lights">
+                        <span class="dex-strobe" aria-hidden="true"></span>
+                        <span class="dex-strobe-flash" aria-hidden="true"></span>
+                    </div>
                     <div>
                         <div class="project-brand">
                             <h3>DEX</h3>
                         </div>
-                        <p>Full website build and back-end booking system for a thriving nightclub.</p>
+                        <p>Full website build and back-end booking system for a thriving nightclub venue.</p>
                         <a class="project-launch" href="DEX/">Launch</a>
                     </div>
                 </article>
