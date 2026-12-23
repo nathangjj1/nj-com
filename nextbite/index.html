@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NextBite</title>
+  <meta name="description" content="Where's your NextBite? A playful prototype for picking the next bite.">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NextBite">
+  <meta property="og:title" content="Where's your NextBite?">
+  <meta property="og:description" content="Tap where you'd take your first bite, then see if you bite like everyone else or go your own way.">
+  <meta property="og:url" content="https://nathanjobson.com/nextbite/">
+  <meta property="og:image" content="https://nathanjobson.com/nextbite/assets/foods/burger.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="table-dots" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <button class="logo" id="home-btn" type="button" aria-label="NextBite home">
+        <img class="logo-mark" src="assets/logo-mark.svg" alt="">
+        <span class="logo-word">Next<em>Bite</em></span>
+      </button>
+      <div class="hud" id="hud" hidden>
+        <div class="hud-chip">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-chip hud-chip-streak">
+          <span>Streak</span>
+          <strong id="streak">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="screen screen-splash is-active" id="screen-splash" aria-labelledby="splash-title">
+      <div class="splash-layout">
+        <figure class="show-plate show-plate-a" aria-hidden="true">
+          <div class="show-photo">
+            <img alt="">
+            <span class="show-tag">Bite map</span>
+          </div>
+          <figcaption class="show-name"></figcaption>
+          <p class="show-sticker"><strong></strong><span></span></p>
+        </figure>
+
+        <div class="splash-card">
+          <img class="splash-mark" src="assets/logo-mark.svg" alt="">
+          <p class="eyebrow">A bite game</p>
+          <h1 id="splash-title">Where's your<br>Next<em>Bite?</em></h1>
+          <p class="splash-copy">It's really that simple! Just click on the image where you would bite next and see if you are normal or a bit odd!</p>
+          <ol class="splash-steps">
+            <li><span>1</span>Tap a spot</li>
+            <li><span>2</span>Chomp it</li>
+            <li><span>3</span>Score</li>
+          </ol>
+          <button class="btn btn-primary" id="start-btn" type="button">Start</button>
+          <p class="fine-print">How will you bite?</p>
+        </div>
+
+        <figure class="show-plate show-plate-b" aria-hidden="true">
+          <div class="show-photo">
+            <img alt="">
+            <span class="show-tag">Bite map</span>
+          </div>
+          <figcaption class="show-name"></figcaption>
+          <p class="show-sticker"><strong></strong><span></span></p>
+        </figure>
+      </div>
+      <p class="footer-copy">
+        <a class="footer-mark" href="https://nathanjobson.com" target="_blank" rel="noopener noreferrer">nathanjobson.com</a>
+      </p>
+    </section>
+
+    <section class="screen screen-play" id="screen-play" hidden>
+      <div class="round-row">
+        <p class="eyebrow" id="plate-label">Plate 1</p>
+        <ol class="plate-track" id="plate-track" aria-label="Plates on the table"></ol>
+      </div>
+      <h1 class="food-name" id="food-name">Double stack</h1>
+      <p class="food-note" id="food-note">Sesame bun, two patties, and a lot of sauce.</p>
+
+      <div class="stage">
+        <div class="plate" id="plate">
+          <div class="photo-wrap" id="photo-wrap">
+            <img id="food-image" alt="">
+            <button class="bite-layer" id="bite-layer" type="button" aria-label="Tap where you would bite next"></button>
+            <div class="markers" id="markers" aria-hidden="true"></div>
+            <p class="photo-hint" id="photo-hint">
+              <svg class="hint-hand" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+              Tap your next bite
+            </p>
+          </div>
+        </div>
+        <p class="bite-count" id="bite-count" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="dock-area">
+      <div class="dock" id="dock">
+        <div class="dock-aim" id="dock-aim">
+          <p class="dock-copy" id="aim-copy">The plate is yours. Tap the spot you would bite.</p>
+        </div>
+        <div class="dock-ready" id="dock-ready" hidden>
+          <p class="dock-copy">That spot is marked. Tap again to move it.</p>
+          <button class="btn btn-primary" id="chomp-btn" type="button">Chomp it</button>
+        </div>
+        <div class="dock-result" id="dock-result" hidden>
+          <div class="result-burst" id="result-burst">
+            <p class="eyebrow" id="result-kicker">Bold bite</p>
+            <h2 id="result-title">Your own corner</h2>
+            <p id="result-line">Most of the table went somewhere else.</p>
+            <p class="result-points" id="result-points">+160</p>
+          </div>
+          <button class="btn btn-primary btn-forward" id="next-btn" type="button">
+            <span id="next-label">Next plate</span>
+            <svg class="forward-icon" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 2 L12 9 L2 16 Z M14 2 L24 9 L14 16 Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="pass-link" id="pass-btn" type="button">Skip this plate</button>
+      </div>
+    </section>
+
+    <section class="screen screen-finale" id="screen-finale" hidden aria-labelledby="finale-title">
+      <div class="finale-card">
+        <img class="splash-mark" src="assets/logo-mark.svg" alt="">
+        <p class="eyebrow">All 15 plates done</p>
+        <h1 id="finale-title">Table cleared</h1>
+        <p class="finale-score"><span id="finale-score">0</span> points</p>
+        <p class="finale-copy" id="finale-copy">You worked through all 15 plates.</p>
+
+        <form class="score-form" id="score-form" hidden novalidate>
+          <label for="player-name">Put your name on the leaderboard</label>
+          <div class="score-form-row">
+            <input id="player-name" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="Your name" required>
+            <button class="btn btn-save" id="save-score-btn" type="submit">Save</button>
+          </div>
+          <p class="form-error" id="score-error" role="alert" hidden></p>
+          <p class="fine-print">Your name and score are shown publicly. Your bites only feed the shared heatmap, without your name.</p>
+        </form>
+        <p class="score-note" id="score-saved" role="status" hidden></p>
+        <p class="score-note" id="score-offline" hidden>The table was out of reach during this game, so the score could not be saved.</p>
+
+        <div class="leaderboard" id="leaderboard" hidden>
+          <h2>Top bites</h2>
+          <ol id="leaderboard-list"></ol>
+        </div>
+
+        <div class="share" id="finale-share">
+          <p class="share-title">Challenge your friends</p>
+          <div class="share-row">
+            <a class="share-btn share-whatsapp" data-share="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            </a>
+            <a class="share-btn share-x" data-share="x" href="#" target="_blank" rel="noopener" aria-label="Share on X" title="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+            </a>
+            <a class="share-btn share-facebook" data-share="facebook" href="#" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+            </a>
+            <button class="share-btn share-copy" data-share="copy" type="button" aria-label="Copy link" title="Copy link">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+            </button>
+            <button class="share-btn share-more" data-share="more" type="button" aria-label="More ways to share" title="More" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+            </button>
+          </div>
+          <p class="share-note" role="status"></p>
+        </div>
+
+        <button class="btn btn-primary" id="again-btn" type="button">Play again</button>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="name-dialog" id="name-dialog" aria-labelledby="name-dialog-title">
+    <form id="name-form" novalidate>
+      <p class="eyebrow">Two bites in</p>
+      <h2 id="name-dialog-title">Get on the leaderboard</h2>
+      <p class="name-dialog-copy">Add your name and your score is saved as you play, even if you stop early.</p>
+      <label for="dialog-name">Your name</label>
+      <input id="dialog-name" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="Your name" required>
+      <p class="form-error" id="dialog-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-forward" id="dialog-save" type="submit">
+        <span id="dialog-save-label">Save &amp; Keep Biting</span>
+        <svg class="forward-icon" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 2 L12 9 L2 16 Z M14 2 L24 9 L14 16 Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="fine-print">Your name and score are shown publicly. Your bites only feed the shared heatmap, without your name.</p>
+    </form>
+  </dialog>
+
+  <dialog class="name-dialog board-dialog" id="board-dialog" aria-labelledby="board-dialog-title">
+    <h2 id="board-dialog-title">Leaderboard</h2>
+    <div class="leaderboard"><ol id="board-dialog-list"></ol></div>
+    <p class="board-dialog-note" id="board-dialog-note" role="status"></p>
+    <button class="btn btn-primary" id="board-dialog-close" type="button">Close</button>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
