@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEX — After dark</title>
+  <meta name="description" content="DEX nightclub on Lantern Yard. Gold Room Fridays, gallery, and table booking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#07060a}
+    .loader-logo{font-family:"Bebas Neue",sans-serif;font-size:clamp(4.8rem,16vw,8.5rem);letter-spacing:.28em;color:#f4efe6}
+    .loader-sub{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.15rem,3.6vw,1.75rem);letter-spacing:.42em;color:#e4c27a}
+  </style>
+  <noscript><style>.loader{display:none}body.is-loading{overflow:auto}</style></noscript>
+</head>
+<body class="is-loading">
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading DEX">
+    <div class="loader-mark">
+      <span class="loader-logo">DEX</span>
+      <span class="loader-sub">Night Club</span>
+      <span class="loader-line" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="logo" href="#top">DEX</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav">
+      <a href="#about">About</a>
+      <a href="#nights">Nights</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="ticker" aria-label="Club notices">
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <span>Gold Room Fridays · doors 22:00</span>
+        <span>Tables held until 23:00</span>
+        <span>18+ · photo ID required</span>
+        <span>Last entry 02:00</span>
+        <span>Dress dark · no sportswear</span>
+        <span>Friday · Gold Room · Mara Voss</span>
+        <span>Saturday · Twist · loft and roof</span>
+        <span>Gold Room Fridays · doors 22:00</span>
+        <span>Tables held until 23:00</span>
+        <span>18+ · photo ID required</span>
+        <span>Last entry 02:00</span>
+        <span>Dress dark · no sportswear</span>
+        <span>Friday · Gold Room · Mara Voss</span>
+        <span>Saturday · Twist · loft and roof</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copyblock">
+        <p class="eyebrow">Fridays · 18+</p>
+        <h1>Gold Room<br>Fridays</h1>
+        <p class="hero-copy">DEX opens after ten. Low ceilings, a late bar, and a floor that only fills once the street has gone quiet. Friday nights belong to the gold room.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#nights">All nights</a>
+          <a class="btn btn-ghost" href="#contact">Book a table</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <img src="images/booth.jpg?v=2" alt="DJ booth above the dance floor">
+        <div class="hero-beam" aria-hidden="true"></div>
+        <div class="hero-lights" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-panel-copy">
+          <p class="hero-panel-kicker">Friday nights</p>
+          <strong>Gold Room</strong>
+          <p class="hero-panel-meta">Doors 22:00 · after 11</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="aboutHeading">
+      <div class="about-grid">
+        <div class="section-head">
+          <p class="eyebrow">Welcome</p>
+          <h2 id="aboutHeading">About DEX</h2>
+          <p>DEX is a three-floor club on Lantern Yard. Street level is the late bar. The middle floor is the gold room. The loft stays dark until the last set.</p>
+        </div>
+        <img class="about-photo" src="images/about.jpg?v=2" alt="DEX nightclub entrance on a wet Manchester street">
+      </div>
+      <div class="stat-row">
+        <article>
+          <strong>3</strong>
+          <span>Floors after ten</span>
+        </article>
+        <article>
+          <strong>220</strong>
+          <span>People on a full night</span>
+        </article>
+        <article>
+          <strong>4am</strong>
+          <span>Lights up on Saturday</span>
+        </article>
+        <article>
+          <strong>18+</strong>
+          <span>Door policy</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="nights" id="nights" aria-labelledby="nightsHeading">
+      <div class="section-head">
+        <p class="eyebrow">Every week</p>
+        <h2 id="nightsHeading">Nights</h2>
+      </div>
+      <div class="night-grid">
+        <button class="night-card is-active" type="button" data-night="Thursday">
+          <img src="images/bar.jpg" alt="">
+          <span>Thursday</span>
+          <strong>Velvet Thursdays</strong>
+          <em>Slow lights, first pours</em>
+        </button>
+        <button class="night-card" type="button" data-night="Friday">
+          <img src="images/booth.jpg?v=2" alt="Gold booth">
+          <span>Friday</span>
+          <strong>Gold Room</strong>
+          <em>Mara on the floor</em>
+        </button>
+        <button class="night-card" type="button" data-night="Saturday">
+          <img src="images/hero.jpg" alt="">
+          <span>Saturday</span>
+          <strong>Twist</strong>
+          <em>Open until late</em>
+        </button>
+      </div>
+      <div class="night-panel">
+        <p class="night-detail" id="nightDetail">Thursday · Velvet Thursdays. Doors at 10. Dress dark. Imani Cole opens with a slower set.</p>
+        <ul class="night-meta" id="nightMeta">
+          <li>Doors 10:00</li>
+          <li>Host Imani Cole</li>
+          <li>Room Street bar + lounge</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="galleryHeading">
+      <div class="section-head">
+        <p class="eyebrow">DEX gallery</p>
+        <h2 id="galleryHeading">Club photos</h2>
+      </div>
+      <div class="gallery-filters" role="tablist" aria-label="Gallery filters">
+        <button class="filter-btn is-active" type="button" data-filter="all">All nights</button>
+        <button class="filter-btn" type="button" data-filter="thursday">Thursday</button>
+        <button class="filter-btn" type="button" data-filter="friday">Friday</button>
+        <button class="filter-btn" type="button" data-filter="saturday">Saturday</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactHeading">
+      <div class="contact-frame">
+        <div class="section-head">
+          <p class="eyebrow">Reservation</p>
+          <h2 id="contactHeading">Book a table</h2>
+          <p>Tables are held until 11. Send a request and the door team will confirm by email.</p>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <label>
+            Name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>
+            Date
+            <input type="date" name="date" required>
+          </label>
+          <label>
+            Time
+            <input type="time" name="time" required>
+          </label>
+          <label>
+            People
+            <select name="people">
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+            </select>
+          </label>
+          <label>
+            Night
+            <select name="night">
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+            </select>
+          </label>
+          <label class="full">
+            Message
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button class="btn btn-gold" type="submit">Request a table</button>
+          <p class="form-status" id="formStatus" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="eyebrow">Find the door</p>
+        <p>14 Lantern Yard<br>Manchester<br>Doors Thu–Sat, 10pm</p>
+      </div>
+      <div>
+        <p class="eyebrow">Newsletter</p>
+        <p>Weekly nights, guest hosts, and late tables.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <label class="sr-only" for="newsEmail">Email</label>
+          <input id="newsEmail" type="email" name="email" placeholder="Your email" required>
+          <button class="btn btn-gold" type="submit">Subscribe</button>
+        </form>
+        <p class="form-status" id="newsStatus" role="status" hidden></p>
+      </div>
+    </div>
+    <p class="fine-print">DEX · 14 Lantern Yard, Manchester · 18+</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button">Close</button>
+    <div class="lightbox-art" id="lightboxArt"></div>
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
